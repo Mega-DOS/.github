@@ -13,7 +13,7 @@ Here’s [the test we’ve set ourselves](https://mega-dos.dev/design/specs/02/#
 
 ## Make it say `HELLO`
 
-We’re at [Stage 0](https://mega-dos.dev/docs/stage-0/). We have a working monitor on x86-64. On [ARM64](https://mega-dos.dev/design/specs/13/#two-uefi-demonstrations), we’re aiming for our first line of serial output. [Boot the x86-64 monitor in QEMU](https://mega-dos.dev/docs/quick-start/) and enter these lines at the `*` prompt.
+We’re at [Stage 0](https://mega-dos.dev/docs/stage-0/). On [ARM64](https://mega-dos.dev/design/specs/13/#two-uefi-demonstrations), we’re aiming for our first line of serial output. On x86‑64, you can already poke around in memory. [Boot the monitor in QEMU](https://mega-dos.dev/docs/quick-start/) and enter these lines at the `*`&nbsp;prompt.
 
 ```text
 CREATE NOTE 4K
