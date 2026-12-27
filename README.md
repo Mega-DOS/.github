@@ -9,6 +9,18 @@ GitHub displays [profile/README.md](profile/README.md) on the [Mega-DOS organiza
 - [Issue forms](.github/ISSUE_TEMPLATE) · [Pull request template](.github/PULL_REQUEST_TEMPLATE.md)
 - [Repository defaults](standards/repository.json) · [Labels](standards/labels.json) · [Branch rules](standards/main-rules.json)
 
+## Maintain repositories
+
+Use the [repository commands](docs/repository-commands.md) from this checkout. These examples only read from GitHub.
+
+```sh
+tools/audit-repos
+tools/sync-repos --all
+tools/new-repo MD-Example --type software --description "Example Mega-DOS utility."
+```
+
+Review each diff and any skipped work before applying a plan. Existing repositories keep their local guides, workflows and extra labels unless a specific managed change is approved.
+
 ## What other repositories receive
 
 GitHub uses this public repository for [default community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file). The code of conduct, contributing guide, support and security policies and pull request template apply where a repository has no corresponding local file. A local file in `.github/ISSUE_TEMPLATE/`, including just `config.yml`, replaces the entire shared issue chooser for that repository. The forms need matching labels in the destination.
@@ -22,22 +34,13 @@ Run from this checkout with Git, Ruby and Minitest. Stage new files first so Git
 ```sh
 ruby tools/check.rb .
 ruby tools/test_check.rb
+ruby tools/test_repos.rb
 git diff --cached --check
 ```
 
 Use `ruby tools/check.rb ../MD-Core` to check another checkout. The checker reads tracked working files and looks for basic repository guidance, license files, trailing whitespace, missing final newlines, invalid JSON or YAML, duplicate YAML keys and missing relative Markdown link targets. It handles ordinary inline links and skips fenced examples. It does not test heading fragments, remote URLs, generated website routes or every Markdown dialect. The tests also check our forms against the label list and exercise the branch defaults.
 
-[This repository](.github/workflows/checks.yml) calls the [reusable workflow](.github/workflows/shared-checks.yml) on pushes and pull requests. Other repositories can opt in with the following file under `.github/workflows/`. Replace `FULL_COMMIT_SHA` with the reviewed 40-character commit ID of `Mega-DOS/.github`. The checker loads from [the same revision as the reusable workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context).
-
-```yaml
-name: Common checks
-on: [push, pull_request]
-permissions:
-  contents: read
-jobs:
-  common:
-    uses: Mega-DOS/.github/.github/workflows/shared-checks.yml@FULL_COMMIT_SHA
-```
+[This repository](.github/workflows/checks.yml) calls the [reusable workflow](.github/workflows/shared-checks.yml) on pushes and pull requests. Other repositories can opt in with the [pinned caller](standards/common-checks.yml) under `.github/workflows/`. The checker loads from [the same revision as the reusable workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context).
 
 ## Standards and tooling credits
 

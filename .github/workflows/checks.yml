@@ -19,3 +19,5 @@ jobs:
           persist-credentials: false
       - name: Exercise the checker, issue forms and maintenance defaults
         run: ruby tools/test_check.rb
+      - name: Test repository management against local fixtures
+        run: ruby tools/test_repos.rb

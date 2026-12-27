@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+# MIT, co-authored by Mega-DOS contributors and OpenAI Codex.
+require_relative "repos/cli"
+exit MegaDOS::CLI.new("sync-repos").run(ARGV)

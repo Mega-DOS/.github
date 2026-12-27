@@ -48,14 +48,14 @@ Start from the [repository defaults](repository.json). Give each repository a cl
 
 Use the marked common section of [AGENTS.md](../AGENTS.md), the [issue guide](../docs/agents/issue-tracker.md), [triage guide](../docs/agents/triage-labels.md) and [skills lock](../skills-lock.json) as the source for local copies. Keep installed skills local. Resolve paths from the actual guide, including a symlink target such as Core's `docs/agents/AGENTS.md`. Preserve local domain and architecture guidance, build instructions, testing requirements, credits and deliberate exceptions. Record an exception with its reason in the owning repository.
 
-Future management tools should consume these files. Their intended behavior is as follows.
+Run the [repository commands](../docs/repository-commands.md) from the organization standards checkout.
 
-| Planned command | Contract |
+| Command | Contract |
 | --- | --- |
 | `audit-repos` | Read only. Compare declared and effective settings, files, overrides and labels. Distinguish missing access from drift. |
 | `new-repo` | Preview the target, repository type, files and settings before creating anything. Apply only the approved plan. Verify the result. |
 | `sync-repos` | Default to a dry run with per-repository diffs. Preserve additions and documented exceptions. Apply selected changes explicitly and verify each result. |
 
-Make repeated runs safe, report each change, skip and failure, and require explicit authorization for destructive operations, visibility changes and permission changes. These commands are planned work. Editing defaults here does not run them.
+Review the plan before applying it. Each command reports changes, skips and failures. Destructive operations, changes to existing visibility and changes to permissions require separate authorization and are outside these commands. Editing defaults here does not run a sync.
 
 *Co-authored by Mega-DOS contributors and OpenAI Codex.*
