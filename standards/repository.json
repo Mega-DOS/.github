@@ -1,0 +1,9 @@
+{
+  "visibility": "public",
+  "homepage": "https://mega-dos.dev/",
+  "default_branch": "main",
+  "has_issues": true,
+  "has_discussions": false,
+  "allow_merge_commit": true,
+  "allow_squash_merge": true
+}

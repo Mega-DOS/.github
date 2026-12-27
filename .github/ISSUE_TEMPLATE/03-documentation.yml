@@ -1,0 +1,27 @@
+# Template co-authored by Mega-DOS contributors and OpenAI Codex.
+name: "Give documentation feedback"
+description: "Point out a confusing step, a missing example or a factual error."
+labels: ["documentation", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove sensitive details and [report vulnerabilities privately](https://github.com/Mega-DOS/.github/blob/main/SECURITY.md).
+        Credit any co-authors or substantive AI assistance in your report.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Where did the instructions lose you?"
+      description: "Link the page or give the file and section. Quote the step if you can."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "What were you trying to do?"
+      description: "Tell us what you tried and what happened."
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "What would have helped?"
+      description: "A missing detail, example or suggested edit is welcome."

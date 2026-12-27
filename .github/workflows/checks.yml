@@ -1,0 +1,21 @@
+# MIT, co-authored by Mega-DOS contributors and OpenAI Codex.
+name: Organization standards
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  common:
+    uses: ./.github/workflows/shared-checks.yml
+  defaults:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise the checker, issue forms and maintenance defaults
+        run: ruby tools/test_check.rb

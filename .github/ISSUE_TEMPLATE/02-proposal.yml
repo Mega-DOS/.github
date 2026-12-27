@@ -1,0 +1,32 @@
+# Template co-authored by Mega-DOS contributors and OpenAI Codex.
+name: "Propose a feature or design change"
+description: "Discuss a use case, a design decision or an experiment."
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove sensitive details and [report vulnerabilities privately](https://github.com/Mega-DOS/.github/blob/main/SECURITY.md).
+        Credit any co-authors or substantive AI assistance in your report.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What would you like to do?"
+      description: "Give a concrete example of where the current design falls short."
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: "How might it work?"
+      description: "Describe the proposal, any alternatives and the tradeoffs you see."
+  - type: textarea
+    id: verification
+    attributes:
+      label: "How would we know it worked?"
+      description: "Suggest a test, a failure case or an example that would distinguish the choices."
+  - type: textarea
+    id: impact
+    attributes:
+      label: "What else might change?"
+      description: "Link relevant specifications, issues or work in other repositories."

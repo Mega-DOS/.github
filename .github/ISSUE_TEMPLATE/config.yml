@@ -1,0 +1,12 @@
+# Co-authored by Mega-DOS contributors and OpenAI Codex.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/Mega-DOS/.github/blob/main/SECURITY.md
+    about: Find the private reporting form for the affected repository.
+  - name: Report a conduct concern privately
+    url: https://github.com/Mega-DOS/.github/blob/main/CODE_OF_CONDUCT.md#report-a-concern-privately
+    about: Contact the maintainers privately about conduct in the project.
+  - name: Find the right issue tracker
+    url: https://github.com/Mega-DOS/.github/blob/main/SUPPORT.md
+    about: See where to ask about the manual, system, design or organization.

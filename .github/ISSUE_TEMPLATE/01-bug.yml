@@ -1,0 +1,32 @@
+# Template co-authored by Mega-DOS contributors and OpenAI Codex.
+name: "Report a bug"
+description: "Show us something that did not work as expected."
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove sensitive details and [report vulnerabilities privately](https://github.com/Mega-DOS/.github/blob/main/SECURITY.md).
+        Credit any co-authors or substantive AI assistance in your report.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What went wrong?"
+      description: "Tell us what you expected and what actually happened."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "How can we reproduce it?"
+      description: "List the steps from a known starting point. Give the smallest example you have."
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Where did this happen?"
+      description: "Include the revision, host, target, firmware or emulator and relevant options if known."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "What did you see?"
+      description: "Paste a short, redacted error or transcript. Say how often the failure occurs."

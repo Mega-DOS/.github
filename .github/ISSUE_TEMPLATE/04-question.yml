@@ -1,0 +1,22 @@
+# Template co-authored by Mega-DOS contributors and OpenAI Codex.
+name: "Ask a question"
+description: "Get help using Mega-DOS or understanding how it works."
+labels: ["question", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove sensitive details and [report vulnerabilities privately](https://github.com/Mega-DOS/.github/blob/main/SECURITY.md).
+        Credit any co-authors or substantive AI assistance in your report.
+  - type: textarea
+    id: question
+    attributes:
+      label: "What would you like to know?"
+      description: "Tell us what you are trying to do or understand."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "What have you looked at so far?"
+      description: "Link relevant instructions or include your setup if it helps explain the question."
