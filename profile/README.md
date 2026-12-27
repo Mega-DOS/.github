@@ -13,17 +13,17 @@ Here’s [the test we’ve set ourselves](https://mega-dos.dev/design/specs/02/#
 
 ## Make it say `HELLO`
 
-We’re at [Stage 0](https://mega-dos.dev/docs/stage-0/). On [ARM64](https://mega-dos.dev/design/specs/13/#two-uefi-demonstrations), we’re aiming for our first line of serial output. On x86‑64, you can already poke around in memory. [Boot the monitor in QEMU](https://mega-dos.dev/docs/quick-start/) and enter these lines at the `*`&nbsp;prompt.
+We’re at [Stage 0](https://mega-dos.dev/docs/stage-0/). The [ARM64 guest](https://mega-dos.dev/docs/arm-checkpoint/) counts memory after UEFI exits and reports the result over the serial port. On x86‑64, you can already poke around in memory. [Boot the Q35 monitor in a disposable QEMU guest](https://mega-dos.dev/docs/quick-start/) and enter these lines at the `*`&nbsp;prompt. The command names are lowercase.
 
 ```text
-CREATE NOTE 4K
-PUT NOTE 48454C4C4F
-EXAM NOTE 0
+create NOTE 4K
+put NOTE 48454C4C4F
+exam NOTE 0
 ```
 
 There’s your `HELLO` on the right. See the `4C 4C` in the middle? That’s the `LL`. If you got stuck along the way, [tell us where](https://github.com/Mega-DOS/mega-dos.github.io/issues), even if you figured it out. You only get to read the instructions for the first time once.
 
-Want to dig deeper? [Follow the code from power-on to the prompt](https://github.com/Mega-DOS/MD-Core/blob/main/CONTEXT-MAP.md) or [help design the first self-hosting workstation](https://github.com/Mega-DOS/MD-Design/issues/1).
+Want to dig deeper? [Follow the code from power-on to the prompt](https://github.com/Mega-DOS/MD-Core/blob/main/docs/CONTEXT-MAP.md) or [help design the first self-hosting workstation](https://github.com/Mega-DOS/MD-Design/issues/1).
 
 <p align="center">
   <a href="https://mega-dos.dev/blog/but-why-tho/"><img width="360" src="https://mega-dos.dev/assets/cards/f18bde6a7f99ab51.png" alt="But why tho — why build a personal operating system?"></a>
