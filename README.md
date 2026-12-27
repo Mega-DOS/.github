@@ -1,6 +1,6 @@
 # Mega-DOS on GitHub
 
-GitHub displays [profile/README.md](profile/README.md) on the [Mega-DOS organization page](https://github.com/Mega-DOS). The [project website](https://mega-dos.dev/) lives in [mega-dos.github.io](https://github.com/Mega-DOS/mega-dos.github.io).
+GitHub displays [profile/README.md](profile/README.md) on the [Mega-DOS organization page](https://github.com/Mega-DOS). The [project website](https://mega-dos.dev/) lives in [Website](https://github.com/Mega-DOS/Website).
 
 ## Working with Mega-DOS
 
@@ -16,7 +16,7 @@ Use the [repository commands](docs/repository-commands.md) from this checkout. T
 ```sh
 tools/audit-repos
 tools/sync-repos --all
-tools/new-repo MD-Example --type software --description "Example Mega-DOS utility."
+tools/new-repo Example --type software --description "Example Mega-DOS utility."
 ```
 
 Review each diff and any skipped work before applying a plan. Existing repositories keep their local guides, workflows and extra labels unless a specific managed change is approved.
@@ -38,7 +38,7 @@ ruby tools/test_repos.rb
 git diff --cached --check
 ```
 
-Use `ruby tools/check.rb ../MD-Core` to check another checkout. The checker reads tracked working files and looks for basic repository guidance, license files, trailing whitespace, missing final newlines, invalid JSON or YAML, duplicate YAML keys and missing relative Markdown link targets. It handles ordinary inline links and skips fenced examples. It does not test heading fragments, remote URLs, generated website routes or every Markdown dialect. The tests also check our forms against the label list and exercise the branch defaults.
+Use `ruby tools/check.rb ../Core` to check another checkout. The checker reads tracked working files and looks for basic repository guidance, license files, trailing whitespace, missing final newlines, invalid JSON or YAML, duplicate YAML keys and missing relative Markdown link targets. It handles ordinary inline links and skips fenced examples. It does not test heading fragments, remote URLs, generated website routes or every Markdown dialect. The tests also check our forms against the label list and exercise the branch defaults.
 
 [This repository](.github/workflows/checks.yml) calls the [reusable workflow](.github/workflows/shared-checks.yml) on pushes and pull requests. Other repositories can opt in with the [pinned caller](standards/common-checks.yml) under `.github/workflows/`. The checker loads from [the same revision as the reusable workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context).
 
@@ -48,7 +48,7 @@ Mega-DOS contributors and OpenAI Codex co-authored the guidance, templates, sett
 
 ## Artwork and credits
 
-Mega-DOS contributors and OpenAI Codex co-authored the profile and banner layout. The banner uses the website’s [pixel lettering](https://mega-dos.dev/assets/title.svg) and [workstation illustration](https://mega-dos.dev/assets/workstation.webp). The two linked [blog](https://mega-dos.dev/blog/) cards come from the website. See the [website credits](https://github.com/Mega-DOS/mega-dos.github.io#license-and-credits) for the artists, image generation, monitor screenshot and font licenses.
+Mega-DOS contributors and OpenAI Codex co-authored the profile and banner layout. The banner uses the website’s [pixel lettering](https://mega-dos.dev/assets/title.svg) and [workstation illustration](https://mega-dos.dev/assets/workstation.webp). The two linked [blog](https://mega-dos.dev/blog/) cards come from the website. See the [website credits](https://github.com/Mega-DOS/Website#license-and-credits) for the artists, image generation, monitor screenshot and font licenses.
 
 To refresh the banner, open [banner.html](banner.html) in a browser at 1680 × 600 with a device pixel ratio of 1. Wait for both images to load and capture the header as [profile/mega-dos.png](profile/mega-dos.png). If a featured post changes title or artwork, check its current `og:image` URL.
 

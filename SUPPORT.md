@@ -4,9 +4,9 @@ Start with the [manual](https://mega-dos.dev/docs/) or [quick start](https://meg
 
 | Where you got stuck | Where to ask |
 | --- | --- |
-| Following the instructions, browsing the website or finding an error in an example | [Website and manual](https://github.com/Mega-DOS/mega-dos.github.io/issues) |
-| Building or booting the system, running QEMU, using the monitor or testing hardware behavior | [MD-Core](https://github.com/Mega-DOS/MD-Core/issues) |
-| Understanding a specification, proposing an interface or examining a design decision | [MD-Design](https://github.com/Mega-DOS/MD-Design/issues) |
+| Following the instructions, browsing the website or finding an error in an example | [Website and manual](https://github.com/Mega-DOS/Website/issues) |
+| Building or booting the system, running QEMU, using the monitor or testing hardware behavior | [Core](https://github.com/Mega-DOS/Core/issues) |
+| Understanding a specification, proposing an interface or examining a design decision | [Design](https://github.com/Mega-DOS/Design/issues) |
 | Organization profile, contribution guidance, issue forms or shared tooling | [Organization standards](https://github.com/Mega-DOS/.github/issues) |
 
 If the choice is unclear, pick the closest match. Maintainers can move a misplaced report. You do not need to file it twice.

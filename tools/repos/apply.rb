@@ -100,6 +100,9 @@ module MegaDOS
       @api, @name = api, name
       @repo = "repos/#{ORG}/#{name}"
       raise Error, "Reserved repository name" if name.start_with?(".")
+      redirects = JSON.parse(ROOT.join("standards/renames.json").read)
+      former = redirects.keys.find { |old| old.casecmp?(name) }
+      raise Error, "Keep #{former} available for the redirect to #{ORG}/#{redirects[former]}" if former
       exists = api.list("orgs/#{ORG}/repos?type=all").any? { |r| r.fetch("name").casecmp?(name) }
       raise Error, "#{ORG}/#{name} already exists. Use audit-repos" if exists
       @files = MegaDOS.initial_files(name, options)

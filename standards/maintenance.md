@@ -31,7 +31,7 @@ For example, if a failed link must preserve the last usable program, test both a
 3. Test the pieces together. Record exact commit IDs or permanent links for the inputs and results. Use moving links for documentation intended to follow current work. Report any known incompatible combinations.
 4. Update the parent issue with the combined result. Keep an integration issue open until the combination works, even if each child passed in isolation.
 
-For example, the [website workflow](https://github.com/Mega-DOS/mega-dos.github.io/blob/main/.github/workflows/site.yml) reads MD-Design and MD-Core. Its hourly check at minute 23 can pick up changes even when the website repository has no new commit. For a change to rendered docs, verify the selected revisions, run `pnpm check` and `pnpm test` with Chromium available and inspect the affected page. Check the Pages deployment before calling a publication complete.
+For example, the [website workflow](https://github.com/Mega-DOS/Website/blob/main/.github/workflows/site.yml) reads Design and Core. Its hourly check at minute 23 can pick up changes even when the website repository has no new commit. For a change to rendered docs, verify the selected revisions, run `pnpm check` and `pnpm test` with Chromium available and inspect the affected page. Check the Pages deployment before calling a publication complete.
 
 ## Closing an issue
 
@@ -44,7 +44,7 @@ Post a closing comment with the result, revision or durable reference, commands 
 
 ## Repository setup and maintenance
 
-Start from the [repository defaults](repository.json). Give each repository a clear description and scope, a README, applicable license text and credits, local build and test instructions and a link to the project. Enable private vulnerability reporting and verify it separately. Apply the [14 shared labels](labels.json) and [default branch rules](main-rules.json). Keep local additions such as MD-Design's Wayfinder labels.
+Start from the [repository defaults](repository.json). Give each repository a clear description and scope, a README, applicable license text and credits, local build and test instructions and a link to the project. Enable private vulnerability reporting and verify it separately. Apply the [14 shared labels](labels.json) and [default branch rules](main-rules.json). Keep local additions such as Design's Wayfinder labels.
 
 Use the marked common section of [AGENTS.md](../AGENTS.md), the [issue guide](../docs/agents/issue-tracker.md), [triage guide](../docs/agents/triage-labels.md) and [skills lock](../skills-lock.json) as the source for local copies. Keep installed skills local. Resolve paths from the actual guide, including a symlink target such as Core's `docs/agents/AGENTS.md`. Preserve local domain and architecture guidance, build instructions, testing requirements, credits and deliberate exceptions. Record an exception with its reason in the owning repository.
 

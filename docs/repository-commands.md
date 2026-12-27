@@ -2,11 +2,22 @@
 
 Run these commands from a reviewed checkout of [Mega-DOS/.github](https://github.com/Mega-DOS/.github). They use Ruby 2.6 or newer, Git with `init --initial-branch`, `diff` and [GitHub CLI](https://cli.github.com/manual/gh_api) with `--paginate --slurp`. Use `gh auth status --hostname github.com` to check your active account. Repository names are bare names in Mega-DOS on github.com. The current directory's remote never selects the target.
 
+## Update a checkout after a rename
+
+Use the names [Core](https://github.com/Mega-DOS/Core), [Design](https://github.com/Mega-DOS/Design) and [Website](https://github.com/Mega-DOS/Website). Check `git remote -v` first. If `origin` points to the former Core repository, run the following commands inside that checkout. Substitute the appropriate repository name for the other two. Keep a personal fork as `origin` if that is how you work.
+
+```sh
+git remote set-url origin https://github.com/Mega-DOS/Core.git
+git ls-remote --exit-code origin refs/heads/main
+```
+
+GitHub [redirects existing repository links](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository). Reusing an old name would break those redirects. The [rename list](../standards/renames.json) keeps those names out of `new-repo`. The [website](https://mega-dos.dev/) keeps its custom domain. Use `MD_DESIGN` and `MD_CORE` to point the website build at existing local folders.
+
 ## Inspect the organization
 
 ```sh
 tools/audit-repos
-tools/audit-repos MD-Core MD-Design --verbose
+tools/audit-repos Core Design --verbose
 tools/audit-repos --json > audit.json
 ```
 
@@ -27,7 +38,7 @@ Audit exits 0 for a clean report, 1 for proposed changes or review items and 2 f
 
 ```sh
 tools/sync-repos --all
-tools/sync-repos MD-Core MD-Design --only checks,files
+tools/sync-repos Core Design --only checks,files
 ```
 
 Read the unified diffs. To approve the second preview, repeat that command with `--apply PLAN_ID`, replacing `PLAN_ID` with the ID it printed. Applying requires explicit names or `--all`. The command recomputes the plan. A changed selection, target identity, changed target revision or different proposed edit invalidates the approval. A plan ID identifies a preview. GitHub still enforces the signed-in user's permissions. Use an account with the rights needed for the selected operations, including workflow edits if applicable.
@@ -59,7 +70,7 @@ An unreadable policy blocks writes. Unknown keys are reported for review. GitHub
 ## Start a repository
 
 ```sh
-tools/new-repo MD-Example --type software --description "Example Mega-DOS utility." --verbose
+tools/new-repo Example --type software --description "Example Mega-DOS utility." --verbose
 ```
 
 The preview shows the public destination, settings, fourteen shared labels, rules and file list. Use `--verbose` for file contents or `--json` for the full plan. Use `--build` and `--test` to supply project-specific README text when instructions exist. Otherwise the initial README describes the available common checks and outstanding build and test work.

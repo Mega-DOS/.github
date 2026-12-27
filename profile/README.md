@@ -21,9 +21,9 @@ put NOTE 48454C4C4F
 exam NOTE 0
 ```
 
-There’s your `HELLO` on the right. See the `4C 4C` in the middle? That’s the `LL`. If you got stuck along the way, [tell us where](https://github.com/Mega-DOS/mega-dos.github.io/issues), even if you figured it out. You only get to read the instructions for the first time once.
+There’s your `HELLO` on the right. See the `4C 4C` in the middle? That’s the `LL`. If you got stuck along the way, [tell us where](https://github.com/Mega-DOS/Website/issues), even if you figured it out. You only get to read the instructions for the first time once.
 
-Want to dig deeper? [Follow the code from power-on to the prompt](https://github.com/Mega-DOS/MD-Core/blob/main/docs/CONTEXT-MAP.md) or [help design the first self-hosting workstation](https://github.com/Mega-DOS/MD-Design/issues/1).
+Where did the rest of your 128 MiB go? [Count the pages you get back from firmware](https://mega-dos.dev/docs/reclaimed-ram/). Then [follow the code from power-on to the prompt](https://github.com/Mega-DOS/Core/blob/main/docs/CONTEXT-MAP.md) or [help design the first self-hosting workstation](https://github.com/Mega-DOS/Design/issues/1).
 
 <p align="center">
   <a href="https://mega-dos.dev/blog/but-why-tho/"><img width="360" src="https://mega-dos.dev/assets/cards/f18bde6a7f99ab51.png" alt="But why tho — why build a personal operating system?"></a>

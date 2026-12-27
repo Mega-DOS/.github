@@ -2,9 +2,9 @@
 
 Please report a suspected vulnerability privately. On the affected repository, open **Security → Advisories → Report a vulnerability**. These links go directly to GitHub's private reporting form.
 
-- [MD-Core](https://github.com/Mega-DOS/MD-Core/security/advisories/new)
-- [MD-Design](https://github.com/Mega-DOS/MD-Design/security/advisories/new)
-- [Website and manual](https://github.com/Mega-DOS/mega-dos.github.io/security/advisories/new)
+- [Core](https://github.com/Mega-DOS/Core/security/advisories/new)
+- [Design](https://github.com/Mega-DOS/Design/security/advisories/new)
+- [Website and manual](https://github.com/Mega-DOS/Website/security/advisories/new)
 - [Organization profile and shared tooling](https://github.com/Mega-DOS/.github/security/advisories/new)
 
 If several components are involved, send one private report to the closest match and name the others. If you prefer email or cannot use GitHub, write to [security@mega-dos.dev](mailto:security@mega-dos.dev). Keep sensitive details out of public issues, discussions, pull requests and build logs.

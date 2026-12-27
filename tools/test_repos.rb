@@ -228,6 +228,15 @@ class ManagementTest < Minitest::Test
     assert_empty @host.writes
   end
 
+  def test_renames_protect_incoming_links_even_if_case_changes
+    @host.existing = false
+    JSON.parse(ROOT.join("standards/renames.json").read).each do |former, destination|
+      result = run_json("new-repo", former.upcase, "--type", "software", "--description", "Old name", code: 2)
+      assert_includes result["error"], "Mega-DOS/#{destination}"
+    end
+    assert_empty @host.writes
+  end
+
   def creation_job
     @host.existing = false
     @host.reporting = false
