@@ -13,7 +13,6 @@ class RepositoryCheckTest < Minitest::Test
         root.join(name).write("Example\n")
       end
       root.join("AGENTS.md").make_symlink("docs/agents/AGENTS.md")
-      root.join("skills-lock.json").write("{}\n")
       root.join("docs/README.md").write("[guide](agents/AGENTS.md#usage) and [folder](agents)\n")
       assert system("git", "init", "-q", directory)
       assert system("git", "-C", directory, "add", "-f", ".")
@@ -27,15 +26,15 @@ class RepositoryCheckTest < Minitest::Test
 
   def test_rejects_bad_input_and_links_to_untracked_files
     fixture do |root|
-      root.join("docs/README.md").write("[missing](draft.md)  \n~~~\n[example](sample)\n~~~\n")
-      root.join("skills-lock.json").write("{")
+      root.join("docs/README.md").write("[missing](draft.md)  \n~~~\n[example](sample)\n~~~")
+      root.join("bad.json").write("{\n")
       root.join("bad.yml").write("name: [\n")
       root.join("duplicate.yml").write("settings:\n  name: one\n  name: two\n")
-      assert system("git", "-C", root.to_s, "add", "-f", "bad.yml", "duplicate.yml")
+      assert system("git", "-C", root.to_s, "add", "-f", "bad.json", "bad.yml", "duplicate.yml")
       root.join("docs/draft.md").write("Local only\n")
       root.join("LICENSE").delete
       errors = RepositoryCheck.new(root).run.join("\n")
-      %w[draft.md skills-lock.json bad.yml LICENSE].each { |name| assert_includes errors, name }
+      %w[draft.md bad.json bad.yml LICENSE].each { |name| assert_includes errors, name }
       assert_includes errors, "trailing whitespace"
       assert_includes errors, "missing final newline"
       assert_includes errors, "duplicate key name"

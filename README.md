@@ -44,7 +44,7 @@ Use `ruby tools/check.rb ../Core` to check another checkout. The checker reads t
 
 ## Standards and tooling credits
 
-Mega-DOS contributors and OpenAI Codex co-authored the guidance, templates, settings, workflows and checks. Original standards prose is licensed under [CC BY 4.0](LICENSE.txt). The templates, machine-readable defaults, workflows and tools use the [MIT license](tools/LICENSE). The [skills lock](skills-lock.json) records upstream sources and revisions. Those projects retain their own terms.
+Mega-DOS contributors and OpenAI Codex co-authored the guidance, templates, settings, workflows and checks. Original standards prose is licensed under [CC BY 4.0](LICENSE.txt). The templates, machine-readable defaults, workflows and tools use the [MIT license](tools/LICENSE).
 
 ## Artwork and credits
 

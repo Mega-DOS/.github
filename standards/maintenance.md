@@ -46,7 +46,7 @@ Post a closing comment with the result, revision or durable reference, commands 
 
 Start from the [repository defaults](repository.json). Give each repository a clear description and scope, a README, applicable license text and credits, local build and test instructions and a link to the project. Enable private vulnerability reporting and verify it separately. Apply the [14 shared labels](labels.json) and [default branch rules](main-rules.json). Keep local additions such as Design's Wayfinder labels.
 
-Use the marked common section of [AGENTS.md](../AGENTS.md), the [issue guide](../docs/agents/issue-tracker.md), [triage guide](../docs/agents/triage-labels.md) and [skills lock](../skills-lock.json) as the source for local copies. Keep installed skills local. Resolve paths from the actual guide, including a symlink target such as Core's `docs/agents/AGENTS.md`. Preserve local domain and architecture guidance, build instructions, testing requirements, credits and deliberate exceptions. Record an exception with its reason in the owning repository.
+Use the marked common section of [AGENTS.md](../AGENTS.md), the [issue guide](../docs/agents/issue-tracker.md) and the [triage guide](../docs/agents/triage-labels.md) as the sources for local copies. Contributors manage their own installed skills. Resolve paths from the actual guide, including a symlink target such as Core's `docs/agents/AGENTS.md`. Preserve local domain and architecture guidance, build instructions, testing requirements, credits and deliberate exceptions. Record an exception with its reason in the owning repository.
 
 Run the [repository commands](../docs/repository-commands.md) from the organization standards checkout.
 

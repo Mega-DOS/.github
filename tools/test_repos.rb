@@ -188,13 +188,23 @@ class ManagementTest < Minitest::Test
     assert_empty @host.writes
   end
 
+  def test_skill_locks_are_outside_the_managed_files
+    path = "skills-lock.json"
+    @host.files.delete(path)
+    assert_nil preview("--only", "files")["plan_id"]
+    @host.files[path] = "{}\n"
+    report = run_json("audit-repos")
+    refute report["repositories"][0]["items"].any? { |item| item["key"] == "files:#{path}" }
+    assert_empty @host.writes
+  end
+
   def test_single_commit_preserves_symlink_and_local_text
     target = "docs/agents/AGENTS.md"
     @host.modes["AGENTS.md"] = "120000"
     @host.files["AGENTS.md"] = target
     @host.files[target] = "Introduction\n#{MegaDOS.shared_block(target).sub('Agent skills', 'Old guidance')}\nLocal instructions\n"
     @host.files.delete(CALLER)
-    @host.files.delete("skills-lock.json")
+    @host.files.delete("docs/agents/issue-tracker.md")
     @host.files["docs/agents/triage-labels.md"] = @host.files["docs/agents/triage-labels.md"].split("\n\nUse one triage label").first + "\n"
     plan = preview
     assert_equal 4, plan["repositories"][0]["selected"].size
@@ -219,7 +229,8 @@ class ManagementTest < Minitest::Test
     TYPES.each do |type|
       result = run_json("new-repo", "Example", "--type", type, "--description", "Fixture")
       files = result["plan"]["files"]
-      assert_equal 8, files.size
+      assert_equal 7, files.size
+      refute files.key?("skills-lock.json")
       assert files.key?(type == "design" ? "LICENSE.txt" : "LICENSE")
       assert_match(/shared-checks.yml@[0-9a-f]{40}/, files.fetch(CALLER))
       refute files.key?("CONTRIBUTING.md")

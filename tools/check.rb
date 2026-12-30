@@ -20,8 +20,7 @@ class RepositoryCheck
 
   def run
     [%w[README.md docs/README.md], %w[LICENSE LICENSE.txt LICENSE.md],
-     %w[AGENTS.md], %w[docs/agents/issue-tracker.md], %w[docs/agents/triage-labels.md],
-     %w[skills-lock.json]].each do |choices|
+     %w[AGENTS.md], %w[docs/agents/issue-tracker.md], %w[docs/agents/triage-labels.md]].each do |choices|
       @errors << "Missing #{choices.join(' or ')}" unless choices.any? { |name| @paths.include?(name) }
     end
 

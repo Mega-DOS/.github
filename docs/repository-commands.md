@@ -49,7 +49,7 @@ Read the unified diffs. To approve the second preview, repeat that command with 
 | `labels` | Create missing standard labels and align shared colors and descriptions. Keep extra labels. |
 | `reporting` | Enable private vulnerability reporting. |
 | `rules` | Add the default ruleset if protection is missing and the named ruleset is absent. Preserve existing rulesets and bypass lists. |
-| `files` | Add missing agent guidance, issue and triage guides or skills lock. Extend the known earlier triage table. Update only the marked shared section of an existing agent guide. |
+| `files` | Add a missing agent guide, issue tracker guide or triage guide. Extend the known earlier triage table. Update only the marked shared section of an existing agent guide. |
 | `checks` | Add the [pinned caller](../standards/common-checks.yml) or refresh its pin when the surrounding file still matches. Keep custom workflows for review. |
 | `community` | Report local overrides. No writes. |
 
@@ -75,7 +75,7 @@ tools/new-repo Example --type software --description "Example Mega-DOS utility."
 
 The preview shows the public destination, settings, fourteen shared labels, rules and file list. Use `--verbose` for file contents or `--json` for the full plan. Use `--build` and `--test` to supply project-specific README text when instructions exist. Otherwise the initial README describes the available common checks and outstanding build and test work.
 
-Choose `software` or `website` for the MIT baseline, or `design` for the CC BY 4.0 baseline. Both license texts are sourced from this repository. Each project gets a README, license, Git ignores, shared agent section and local guidance, two agent guides, skills lock and pinned checks workflow. GitHub supplies the community files. The website option creates the standards baseline only. Set up the site generator and deployment separately.
+Choose `software` or `website` for the MIT baseline, or `design` for the CC BY 4.0 baseline. Both license texts are sourced from this repository. Each project gets a README, license, Git ignores, shared agent section and local guidance, two agent guides and a pinned checks workflow. GitHub supplies the community files. The website option creates the standards baseline only. Set up the site generator and deployment separately.
 
 To create the approved repository, repeat the preview command with `--apply PLAN_ID`. The command prepares and checks the first commit locally using your Git identity. It creates a public repository, pushes `main`, fills any missing settings, labels, rules and reporting, then verifies the branch and configuration. A name collision stops creation. Existing repositories are never adopted by this command.
 

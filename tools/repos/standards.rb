@@ -11,7 +11,7 @@ module MegaDOS
   POLICY = ".github/mega-dos.json"
   CALLER = ".github/workflows/common-checks.yml"
   SHARED = "Mega-DOS/.github/.github/workflows/shared-checks.yml"
-  GUIDES = %w[docs/agents/issue-tracker.md docs/agents/triage-labels.md skills-lock.json].freeze
+  GUIDES = %w[docs/agents/issue-tracker.md docs/agents/triage-labels.md].freeze
   TYPES = %w[software design website].freeze
   BYLINE = "*Co-authored by Mega-DOS contributors and OpenAI Codex.*"
   BLOCK = /<!-- BEGIN shared Mega-DOS guidance -->.*?<!-- END shared Mega-DOS guidance -->/m
